@@ -1,0 +1,43 @@
+<div
+  *ngIf="selected.length > 0"
+  class="fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-200 py-3 px-6 flex justify-between items-center z-50"
+>
+  <div class="flex items-center space-x-3 overflow-x-auto">
+    <div
+      *ngFor="let p of selected"
+      class="flex items-center space-x-2 bg-gray-100 px-3 py-1 rounded-lg relative"
+    >
+      <img
+        [src]="p.images?.[0] || 'https://via.placeholder.com/80x50?text=No+Image'"
+        [alt]="p.title"
+        class="w-12 h-10 object-cover rounded"
+      />
+      <p class="text-sm text-gray-700 font-medium whitespace-nowrap">
+        {{ p.title }}
+      </p>
+
+      <button
+        (click)="onRemoveClick(p.id)"
+        class="absolute -top-1 -right-1 bg-white rounded-full shadow hover:bg-gray-200"
+      >
+        <i class="material-icons text-gray-600 text-sm">close</i>
+      </button>
+    </div>
+  </div>
+
+  <div class="flex items-center space-x-3">
+    <button
+      (click)="onClearClick()"
+      class="text-gray-500 hover:text-gray-700 text-sm flex items-center"
+    >
+      <i class="material-icons mr-1 text-sm">close</i> Clear All
+    </button>
+
+    <button
+      (click)="onCompareClick()"
+      class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow"
+    >
+      Compare Now ({{ selected.length }})
+    </button>
+  </div>
+</div>

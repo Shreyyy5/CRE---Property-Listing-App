@@ -1,0 +1,53 @@
+<!-- 🌟 Header -->
+<app-header></app-header>
+
+<div class="min-h-screen bg-gray-50 font-inter p-6">
+  <!-- 🔙 Back -->
+  <button
+    (click)="router.navigate(['/'])"
+    class="flex items-center gap-2 text-blue-600 hover:text-blue-800 mb-6 transition"
+  >
+    <i class="fa-solid fa-arrow-left text-sm"></i>
+    <span>Back to Listings</span>
+  </button>
+
+  <!-- 🏡 Title -->
+  <h2 class="text-2xl font-semibold mb-6 text-gray-800">
+    Saved Properties
+    <span class="text-blue-600">({{ savedProperties.length }})</span>
+  </h2>
+
+  <!-- 🗂️ Saved List -->
+  <div *ngIf="savedProperties.length > 0; else empty">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <app-property-card
+        *ngFor="let property of savedProperties"
+        [property]="property"
+        [isSaved]="true"
+        [selected]="isSelected(property)"
+        (toggleCompare)="toggleSelect($event)"
+        (savedChange)="ngOnInit()"
+      ></app-property-card>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <p class="text-gray-500 italic">No saved properties yet.</p>
+  </ng-template>
+
+  <!-- ✅ Compare Bar -->
+  <app-compare-bar
+    *ngIf="selected.length > 0"
+    [selected]="selected"
+    (compare)="openCompareModal()"
+    (clear)="clearSelection()"
+    (removeProperty)="removeProperty($event)"
+  ></app-compare-bar>
+
+  <!-- ✅ Compare Modal -->
+  <app-compare-modal
+    *ngIf="showCompareModal"
+    [properties]="selected"
+    (close)="closeCompareModal()"
+  ></app-compare-modal>
+</div>

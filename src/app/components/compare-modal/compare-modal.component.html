@@ -1,0 +1,83 @@
+<div
+  *ngIf="properties?.length"
+  class="fixed inset-0 bg-black/50 flex justify-center items-center z-50 font-inter"
+>
+  <div
+    class="bg-white rounded-2xl shadow-xl max-w-7xl w-full max-h-[90vh] overflow-y-auto p-6 relative border border-gray-200"
+  >
+    <!-- Close button -->
+    <button
+      (click)="onCloseClick()"
+      class="absolute top-3 right-3 text-gray-400 hover:text-gray-700 transition"
+    >
+      <i class="material-icons">close</i>
+    </button>
+
+    <h2 class="text-xl font-semibold text-gray-800 mb-6 text-center">
+      Compare Properties
+    </h2>
+
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+    >
+      <div
+        *ngFor="let p of properties"
+        class="border border-gray-200 rounded-xl p-4 text-sm bg-gray-50 hover:bg-white shadow-sm hover:shadow-md transition-all"
+      >
+        <img
+          [src]="p.images?.[0] || DEFAULT_IMG"
+          [alt]="p.title"
+          class="w-full h-40 object-cover rounded-lg mb-3"
+          loading="lazy"
+          (error)="onImageError($event)"
+        />
+
+        <h3 class="font-semibold text-gray-800 text-base leading-tight mb-1">
+          {{ p.title }}
+        </h3>
+        <p class="text-gray-500 text-sm mb-2">
+          {{ p.address?.city }}, {{ p.address?.state }}
+        </p>
+
+        <div class="border-t border-gray-200 my-2"></div>
+
+        <p
+          [ngClass]="{
+            'text-green-600 font-semibold': p.price_per_sqft === bestPrice,
+            'text-gray-800': p.price_per_sqft !== bestPrice
+          }"
+        >
+          ₹{{ p.price_per_sqft }} / sqft
+        </p>
+
+        <p
+          [ngClass]="{
+            'text-green-600 font-semibold': p.total_sqft === bestSize,
+            'text-gray-800': p.total_sqft !== bestSize
+          }"
+        >
+          {{ p.total_sqft | number }} sqft
+        </p>
+
+        <p class="text-gray-800">Built: {{ p.year_built }}</p>
+        <p
+          [ngClass]="{
+            'text-green-600 font-semibold': isNewest(p.date_listed),
+            'text-gray-800': !isNewest(p.date_listed)
+          }"
+        >
+          Listed: {{ p.date_listed }}
+        </p>
+
+        <p class="text-gray-800">Type: {{ p.type }}</p>
+        <p class="text-gray-800 mb-1">
+          Amenities: {{ p.amenities?.length || 0 }}
+        </p>
+
+        <p class="mt-2 text-gray-500 text-xs italic line-clamp-3">
+          {{ p.description }}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

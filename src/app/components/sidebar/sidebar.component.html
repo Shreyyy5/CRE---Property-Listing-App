@@ -1,0 +1,36 @@
+<div class="p-4 border-r w-64">
+  <h3 class="font-semibold mb-4">Filters</h3>
+
+  <div class="mb-3">
+    <label class="block text-sm font-medium mb-1">Search</label>
+    <input
+      type="text"
+      class="border p-2 w-full rounded"
+      [(ngModel)]="searchQuery"
+      placeholder="Search..."
+    />
+  </div>
+
+  <div class="mb-3">
+    <label class="block text-sm font-medium mb-1">City</label>
+    <select class="border p-2 w-full rounded" [(ngModel)]="selectedCity">
+      <option value="">Select City</option>
+      <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="block text-sm font-medium mb-1">Type</label>
+    <select class="border p-2 w-full rounded" [(ngModel)]="propertyType">
+      <option value="">Select Type</option>
+      <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+    </select>
+  </div>
+
+  <button
+    class="mt-2 w-full bg-blue-500 text-white py-2 rounded"
+    (click)="onSearch()"
+  >
+    Apply Filters
+  </button>
+</div>

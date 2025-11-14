@@ -1,0 +1,119 @@
+<div
+  class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 flex flex-col h-full relative font-inter"
+>
+  <!-- 🏙️ Image Section -->
+  <div class="relative">
+    <img
+      [src]="imgSrc"
+      [alt]="property?.title"
+      loading="lazy"
+      (error)="handleImageError()"
+      class="w-full h-48 object-cover"
+    />
+
+    <!-- ❤️ Save Icon -->
+    <button
+      (click)="handleSave()"
+      class="absolute top-3 left-3 p-1 hover:scale-110 transition"
+      [title]="isSaved ? 'Remove from Saved' : 'Save Property'"
+    >
+      <span
+        class="material-icons text-2xl transition duration-300"
+        [ngClass]="
+          isSaved ? 'text-red-500' : 'text-gray-300 hover:text-red-400'
+        "
+      >
+        {{ isSaved ? "favorite" : "favorite_border" }}
+      </span>
+    </button>
+
+    <!-- Property Type Badge -->
+    <span
+      class="absolute bottom-3 left-3 bg-blue-600 text-white text-xs font-semibold px-2 py-1 rounded-md capitalize shadow"
+    >
+      {{ property?.type }}
+    </span>
+
+    <!-- Compare Checkbox -->
+    <label
+      class="absolute top-3 right-3 flex items-center bg-white/80 px-2 py-1 rounded-md backdrop-blur-sm"
+    >
+      <input
+        type="checkbox"
+        [checked]="selected"
+        (change)="handleSelect()"
+        class="mr-1 accent-blue-600"
+      />
+      <span class="text-xs text-gray-700">Compare</span>
+    </label>
+  </div>
+
+  <!-- 🏠 Card Content -->
+  <div class="flex flex-col flex-1 p-4">
+    <!-- Title & Location -->
+    <h3 class="font-semibold text-lg text-gray-900 mb-1 leading-snug">
+      {{ property?.title }}
+    </h3>
+    <p class="text-sm text-gray-500 mb-3">{{ location }}</p>
+
+    <div class="border-t border-gray-200 mb-3"></div>
+
+    <!-- Price & Size Layout -->
+    <div class="flex justify-between items-start mb-3">
+      <div>
+        <p class="text-xs text-gray-500">Price per sqft</p>
+        <p class="font-semibold text-gray-900">
+          ₹{{ property?.price_per_sqft }}
+        </p>
+        <p class="mt-1 text-xs text-gray-500">
+          <strong>Area:</strong>
+          <span class="text-gray-900"
+            >{{ property?.total_sqft | number }} sqft</span
+          >
+        </p>
+      </div>
+
+      <div class="text-right">
+        <p class="text-xs text-gray-500">Total Price</p>
+        <p class="font-semibold text-blue-600 text-base">₹{{ totalPrice }}</p>
+        <p class="text-xs text-gray-500 mt-1">
+          Built:
+          <span class="text-gray-900 font-medium">
+            {{ property?.year_built }}
+          </span>
+        </p>
+        <p class="text-xs text-gray-500">
+          Listed:
+          <span class="text-gray-900 font-medium">
+            {{ property?.date_listed }}
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-200 mb-3"></div>
+
+    <!-- Amenities -->
+    <div class="text-sm text-gray-900 mb-3">
+      <strong>Amenities:</strong>
+      {{ property?.amenities?.slice(0, 4).join(", ") || "Not specified" }}
+      <span *ngIf="property?.amenities?.length > 4" class="text-gray-500">
+        +{{ property?.amenities?.length - 4 }}
+      </span>
+    </div>
+
+    <!-- Description -->
+    <p class="text-sm text-gray-500 italic line-clamp-2 flex-grow">
+      {{ property?.description }}
+    </p>
+
+    <div class="flex-grow"></div>
+
+    <!-- View Details Button -->
+    <button
+      class="mt-4 w-full bg-blue-600 text-white py-2 rounded-lg text-sm hover:bg-blue-700 transition font-medium"
+    >
+      View Details
+    </button>
+  </div>
+</div>

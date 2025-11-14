@@ -1,0 +1,85 @@
+<!-- HEADER -->
+<app-header
+  [query]="query"
+  (queryChange)="onQueryChange($event)"
+  (onOpenFilters)="toggleFilters()"
+  class="z-50"
+></app-header>
+
+<div class="flex bg-gray-50">
+  <!-- LEFT FILTER BAR (Desktop) -->
+  <div
+    class="hidden lg:block fixed left-0 top-[72px] h-[calc(100vh-72px)] w-80 overflow-y-auto bg-white shadow-lg p-4 z-40"
+  >
+    <app-filters-bar
+      [filters]="filters"
+      [allProperties]="properties"
+      (filtersChange)="onFiltersChange($event)"
+    ></app-filters-bar>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="flex-1 lg:ml-80 p-6">
+    <!-- SORT & VIEW BAR -->
+    <app-sort-and-view-bar
+      [total]="filteredProperties.length"
+      [sortBy]="sortBy"
+      [sortOrder]="sortOrder"
+      [view]="view"
+      (sortByChange)="onSortByChange($event)"
+      (sortOrderChange)="onSortOrderChange($event)"
+      (viewChange)="onViewChange($event)"
+    ></app-sort-and-view-bar>
+
+    <!-- CARDS -->
+    <div
+      class="grid"
+      [ngClass]="{
+        'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6': view === 'grid',
+        'grid-cols-1 gap-3': view === 'list'
+      }"
+    >
+      <app-property-card
+        *ngFor="let p of filteredProperties"
+        [property]="p"
+        (select)="toggleSelectProperty($event)"
+      ></app-property-card>
+    </div>
+  </div>
+
+  <!-- MOBILE RIGHT DRAWER -->
+  <div
+    class="lg:hidden fixed top-0 right-0 h-full w-80 bg-white shadow-2xl transform transition-transform duration-300 z-50"
+    [ngClass]="{
+      'translate-x-0': filtersVisible,
+      'translate-x-full': !filtersVisible
+    }"
+  >
+    <button class="absolute top-4 right-4 text-2xl" (click)="toggleFilters()">
+      ✖
+    </button>
+
+    <div class="p-4 overflow-y-auto h-full">
+      <app-filters-bar
+        [filters]="filters"
+        [allProperties]="properties"
+        (filtersChange)="onFiltersChange($event)"
+      ></app-filters-bar>
+    </div>
+  </div>
+</div>
+
+<!-- COMPARE BAR -->
+<app-compare-bar
+  [selected]="selectedProperties"
+  (compare)="openCompareModal()"
+  (clear)="clearSelection()"
+  (removeProperty)="removeProperty($event)"
+></app-compare-bar>
+
+<!-- COMPARE MODAL -->
+<app-compare-modal
+  *ngIf="showCompareModal"
+  [properties]="selectedProperties"
+  (close)="closeCompareModal()"
+></app-compare-modal>

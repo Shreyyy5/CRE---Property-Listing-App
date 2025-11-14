@@ -1,0 +1,69 @@
+<div
+  class="flex flex-col sm:flex-row justify-between items-center gap-3 py-3 border-b border-gray-200"
+>
+  <!-- Left: Total results -->
+  <p class="text-sm text-gray-600">
+    Showing
+    <span class="font-medium text-gray-900">{{ total }}</span> properties
+  </p>
+
+  <!-- Right: Sort & View controls -->
+  <div class="flex items-center space-x-3">
+    <!-- Sort dropdown -->
+    <select
+      [(ngModel)]="sortBy"
+      (change)="changeSortBy(sortBy)"
+      class="border border-gray-300 rounded-lg px-3 py-1.5 text-sm bg-white text-gray-900 focus:ring-2 focus:ring-blue-400 outline-none"
+    >
+      <option value="">Sort by</option>
+      <option value="price">Price</option>
+      <option value="size">Size (sqft)</option>
+      <option value="date">Date Listed</option>
+    </select>
+
+    <!-- Sort order -->
+    <button
+      (click)="toggleSortOrder()"
+      class="p-2 border border-gray-300 rounded hover:bg-gray-100 transition"
+      title="Toggle sort order"
+    >
+      <span *ngIf="sortOrder === 'desc'">↓</span>
+      <span *ngIf="sortOrder === 'asc'">↑</span>
+    </button>
+
+    <!-- View toggle -->
+    <div class="flex items-center space-x-2">
+      <button
+        (click)="changeView('grid')"
+        [ngClass]="{
+          'bg-blue-100 text-blue-600': view === 'grid',
+          'text-gray-500 hover:bg-gray-100': view !== 'grid'
+        }"
+        class="p-2 rounded transition"
+        title="Grid view"
+      >
+        ☐
+      </button>
+      <button
+        (click)="changeView('list')"
+        [ngClass]="{
+          'bg-blue-100 text-blue-600': view === 'list',
+          'text-gray-500 hover:bg-gray-100': view !== 'list'
+        }"
+        class="p-2 rounded transition"
+        title="List view"
+      >
+        ≡
+      </button>
+    </div>
+
+    <!-- ❤️ Saved Page Link -->
+    <button
+      class="flex items-center gap-2 px-4 py-2 bg-indigo-50 text-indigo-600 rounded-lg hover:bg-indigo-100 transition duration-200 ml-2 shadow-sm"
+      routerLink="/saved"
+    >
+      <i class="fa-solid fa-heart text-indigo-500 text-base"></i>
+      <span class="text-sm font-semibold">Saved</span>
+    </button>
+  </div>
+</div>
